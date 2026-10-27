@@ -1,0 +1,15 @@
+---
+import TopicPage from '../components/TopicPage.astro';
+import { topics, getTopic, relatedTopics, type TopicContent } from '../data/topics';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic, related: relatedTopics(topic.slug) }
+  }));
+}
+
+const { topic, related } = Astro.props as { topic: TopicContent; related: TopicContent[] };
+---
+
+<TopicPage topic={topic} related={related} />

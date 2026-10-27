@@ -1,5 +1,14 @@
 ---
 import '../styles/global.css';
+import { topics as allTopics, CATEGORY_LABELS, type TopicCategory } from '../data/topics';
+
+const guideGroups: { category: TopicCategory; label: string; items: typeof allTopics }[] = (
+  ['pagdalaw', 'kasaysayan', 'kain', 'laro'] as TopicCategory[]
+).map((category) => ({
+  category,
+  label: CATEGORY_LABELS[category],
+  items: allTopics.filter((t) => t.category === category)
+}));
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const siteUrl = (canonicalUrl ?? 'https://gabayluneta.com').replace(/\/+$/, '');
@@ -503,6 +512,7 @@ const faqJsonLd = {
           <a class="transition hover:text-gold" href="#paligid">Paligid</a>
           <a class="transition hover:text-gold" href="#agham">Agham</a>
           <a class="transition hover:text-gold" href="#review">Review</a>
+          <a class="transition hover:text-gold" href="#gabay">Gabay</a>
           <a class="transition hover:text-gold" href="#faq">FAQ</a>
         </nav>
       </div>
@@ -1053,6 +1063,30 @@ const faqJsonLd = {
             </article>
           </div>
           <p class="mt-8 text-xs leading-6 text-ink-soft">Para sa opisyal na update at impormasyon sa turismo ng rehiyon, bisitahin ang <a href={entity.govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-rizal-red hover:text-ink">{entity.country} / {entity.region} — opisyal na tourism portal (NPDC) ↗</a>.</p>
+        </div>
+      </section>
+      <section id="gabay" class="border-t border-ink/10 py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[.24em] text-rizal-red">Mga gabay-pasyal</p>
+            <h2 class="display mt-4 text-4xl tracking-tight sm:text-5xl">Higit pa sa monumento: mga gabay para sa iyong bisita.</h2>
+            <p class="mt-5 text-sm leading-7 text-ink-soft">Mula sa pagpunta, kasaysayan, kain, hanggang sa itinerary — narito ang mga independiyenteng gabay na may praktikal na detalye at internal link para sa mas buo mong plano sa {entity.shortName}.</p>
+          </div>
+          <div class="mt-12 space-y-12">
+            {guideGroups.map((group) => (
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[.2em] text-rizal-red">{group.label}</p>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.items.map((item) => (
+                    <a href={`/${item.slug}/`} class="group border border-ink/10 bg-paper p-5 transition hover:border-gold">
+                      <h4 class="display text-lg leading-snug transition group-hover:text-rizal-red">{item.title}</h4>
+                      <p class="mt-2 text-xs leading-5 text-ink-soft">{item.metaDescription}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>
