@@ -49,13 +49,6 @@ const ratingCountLabel = rating.count.toLocaleString('en-US');
 const reviewSourceNote = `Rating at bilang ng review mula sa Google Maps, sinuri noong ${rating.syncedLabel}. Maaaring magbago ang mga bilang; tingnan ang pinakabagong review sa orihinal na pinagmulan.`;
 const reviewInlineNote = `Google Maps rating at bilang ng review · sinuri · ${rating.syncedLabel}`;
 
-/* Weather loads in the visitor browser; never freeze a forecast into a static build. */
-const weatherApiUrl = 'https://api.open-meteo.com/v1/forecast?latitude=14.5818&longitude=120.977&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FManila&forecast_days=7';
-const weatherNow = { temp: '—', text: 'Hinihintay ang pinakabagong datos.', feels: '—', humidity: '—', wind: '—', rain: '—' };
-const weatherStampLabel = 'Hindi pa nakuha';
-const umbrellaAdvice = 'Suriin ang pinakabagong abiso ng PAGASA bago bumiyahe.';
-const weatherDayCards: { weekday: string; date: string; max: number; min: number; text: string; rainLabel: string }[] = [];
-
 const faqItems = [
   {
     question: 'Saan nakalibing si José Rizal?',
@@ -396,7 +389,7 @@ const breadcrumbJsonLd = {
   ]
 };
 
-/* Non-profit publisher at website entity — para sa mas malinaw na pinagmumulan ng impormasyon. */
+/* Independent publisher at website entity — para sa mas malinaw na pinagmumulan ng impormasyon. */
 const siteJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -404,7 +397,7 @@ const siteJsonLd = {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: 'Gabay Luneta',
-      description: `Independente at hindi kumikitang gabay-pasyal para sa ${entity.fullName} sa ${entity.city}, ${entity.country}. Hindi ito opisyal na website ng NPDC, NHCP, o ng Pamahalaan ng Pilipinas.`,
+      description: `Independiyenteng gabay-pasyal para sa ${entity.fullName} sa ${entity.city}, ${entity.country}. Hindi ito opisyal na website ng NPDC, NHCP, o ng Pamahalaan ng Pilipinas.`,
       url: siteUrl,
       logo: {
         '@type': 'ImageObject',
@@ -441,6 +434,9 @@ const faqJsonLd = {
 <!doctype html>
 <html lang="fil">
   <head>
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-disabled><script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634" crossorigin="anonymous"></script></template>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#10263a" />
@@ -678,41 +674,15 @@ const faqJsonLd = {
               <p class="text-xs font-bold uppercase tracking-[.24em] text-rizal-red">Panahon ngayon</p>
               <h2 class="display mt-4 text-4xl tracking-tight sm:text-5xl">Panahon sa {entity.shortName} ngayon at sa mga susunod na araw.</h2>
               <p class="mt-5 max-w-md text-sm leading-7 text-ink-soft">Outdoor ang karanasan sa {entity.fullName}, kaya ang init, halumigmig, at tsansa ng ulan ang pinakapraktikal na impormasyon bago ka lumabas.</p>
-              <p class="mt-5 max-w-md text-xs leading-6 text-ink-soft">Pinagmulan ng datos ng panahon: Open-Meteo · huling na-update: <span id="wx-stamp" class="font-semibold text-ink">{weatherStampLabel}</span>. Ang mga numero ay para sa {entity.city} at maaaring magbago sa loob ng araw.</p>
               <p class="mt-3 max-w-md text-xs leading-6 text-ink-soft">Para sa opisyal na abiso sa bagyo at malakas na ulan, sundin ang PAGASA.</p>
             </div>
             <div>
-              <div class="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-[.95fr_1.05fr]">
-                <div id="wx-current" hidden class="bg-paper p-7">
-                  <p class="text-[10px] font-bold uppercase tracking-[.2em] text-rizal-red">Ngayon sa {entity.city}</p>
-                  <p class="display mt-3 text-6xl leading-none"><span id="wx-now-temp">{weatherNow.temp}</span>°C</p>
-                  <p id="wx-now-text" class="mt-3 text-sm font-semibold text-ink">{weatherNow.text}</p>
-                  <dl class="mt-6 grid grid-cols-2 gap-4">
-                    <div><dt class="text-[10px] uppercase tracking-[.16em] text-ink-soft">Feels like</dt><dd id="wx-now-feels" class="display mt-1 text-xl">{weatherNow.feels}°C</dd></div>
-                    <div><dt class="text-[10px] uppercase tracking-[.16em] text-ink-soft">Halumigmig</dt><dd id="wx-now-humidity" class="display mt-1 text-xl">{weatherNow.humidity}%</dd></div>
-                    <div><dt class="text-[10px] uppercase tracking-[.16em] text-ink-soft">Hangin</dt><dd id="wx-now-wind" class="display mt-1 text-xl">{weatherNow.wind} km/h</dd></div>
-                    <div><dt class="text-[10px] uppercase tracking-[.16em] text-ink-soft">Ulan</dt><dd id="wx-now-rain" class="display mt-1 text-xl">{weatherNow.rain} mm</dd></div>
-                  </dl>
-                </div>
-                <div class="bg-ink p-7 text-white">
-                  <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Kailangan ba ng payong?</p>
-                  <p id="wx-advice" class="display mt-4 text-2xl leading-snug">{umbrellaAdvice}</p>
-                  <p class="mt-5 text-xs leading-6 text-white/60">Lalabas ang mga numero kapag nakuha ang sariwang forecast. Kung walang datos, sundin ang opisyal na abiso sa panahon.</p>
-                  <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-xs font-bold text-gold transition hover:text-white">Opisyal na abiso ng PAGASA <span aria-hidden="true">↗</span></a>
-                </div>
+              <div class="border border-ink/10 bg-ink p-7 text-white">
+                <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Opisyal na forecast</p>
+                <p class="display mt-4 text-2xl leading-snug">Taya ng panahon sa Maynila</p>
+                <a href="https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities" class="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-xs font-bold text-gold transition hover:text-white">Tingnan ang forecast ng PAGASA</a>
+                <p class="mt-5 text-xs leading-6 text-white/60">Magbubukas ang website ng PAGASA kapag pinili ang link.</p>
               </div>
-              <div id="wx-days" class="mt-4 grid grid-cols-2 gap-px border border-ink/10 bg-ink/10 sm:grid-cols-4 lg:grid-cols-7">
-                {weatherDayCards.map((day) => (
-                  <div class="bg-paper p-4">
-                    <p class="text-[10px] font-bold uppercase tracking-[.16em] text-rizal-red">{day.weekday}</p>
-                    <p class="mt-1 text-[10px] text-ink-soft">{day.date}</p>
-                    <p class="display mt-3 text-xl">{day.max}° / {day.min}°</p>
-                    <p class="mt-2 text-xs leading-5 text-ink-soft">{day.text}</p>
-                    <p class="mt-2 text-[10px] font-semibold text-ink">{day.rainLabel}</p>
-                  </div>
-                ))}
-              </div>
-              <p id="wx-nodata" class={weatherDayCards.length ? 'hidden' : 'mt-4 text-xs leading-6 text-ink-soft'}>Hindi nakukuha ang pinakabagong datos ng panahon sa sandaling ito. Gamitin ang estratehiya bawat quarter sa ibaba at suriin ang opisyal na abiso ng PAGASA.</p>
             </div>
           </div>
 
@@ -784,7 +754,7 @@ const faqJsonLd = {
             <div>
               <p class="text-xs font-bold uppercase tracking-[.24em] text-rizal-red">Pasilidad para sa bisita</p>
               <h2 class="display mt-4 text-4xl tracking-tight sm:text-5xl">Anong uri ng pasilidad ang asahan sa paligid ng {entity.shortName}.</h2>
-              <p class="mt-5 max-w-md text-sm leading-7 text-ink-soft">Isang independiyente at hindi kumikitang gabay ito. <strong class="text-ink">Mga uri lamang ng pasilidad ang inilalarawan dito</strong> — hindi kami nagrerekomenda ng partikular na establisyimento o tatak, dahil nag-iiba ang oras, presyo, at availability.</p>
+              <p class="mt-5 max-w-md text-sm leading-7 text-ink-soft">Isa itong independiyenteng gabay. <strong class="text-ink">Mga uri lamang ng pasilidad ang inilalarawan dito</strong> — hindi kami nagrerekomenda ng partikular na establisyimento o tatak, dahil nag-iiba ang oras, presyo, at availability.</p>
             </div>
             <div class="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
               {facilityGroups.map((item) => (
@@ -1051,9 +1021,9 @@ const faqJsonLd = {
               <p class="mt-3 text-xs leading-6"><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer" class="font-semibold text-rizal-red hover:text-ink">pagasa.dost.gov.ph ↗</a></p>
             </article>
             <article class="bg-paper p-6">
-              <h3 class="text-[11px] font-bold uppercase tracking-[.16em] text-ink">Panahon ngayon at 7-araw na forecast</h3>
-              <p class="mt-3 text-sm leading-6 text-ink-soft">Open-Meteo — pinagmulan ng kasalukuyang temperatura, halumigmig, hangin, at tsansa ng ulan para sa {entity.city} na ipinapakita sa seksyong Panahon.</p>
-              <p class="mt-3 text-xs leading-6"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-rizal-red hover:text-ink">open-meteo.com ↗</a></p>
+              <h3 class="text-[11px] font-bold uppercase tracking-[.16em] text-ink">Opisyal na taya ng panahon</h3>
+              <p class="mt-3 text-sm leading-6 text-ink-soft">PAGASA — opisyal na forecast para sa mga piling lungsod, kabilang ang Maynila.</p>
+              <p class="mt-3 text-xs leading-6"><a href="https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities" target="_blank" rel="noopener noreferrer" class="font-semibold text-rizal-red hover:text-ink">PAGASA ↗</a></p>
             </article>
             <article class="bg-paper p-6">
               <h3 class="text-[11px] font-bold uppercase tracking-[.16em] text-ink">Review · Oras ng pag-sync: {rating.syncedLabel}</h3>
@@ -1096,7 +1066,7 @@ const faqJsonLd = {
         <div class="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <img src="/logo.svg" width="300" height="50" alt="Motto Stella — Bantayog ni José Rizal" class="w-[280px] rounded-sm bg-paper px-3 py-2" />
           <div class="max-w-xl text-xs leading-6 text-white/50 md:text-right">
-            <p>Mga pangunahing sanggunian: National Parks Development Committee (NPDC), National Historical Commission of the Philippines (NHCP), Light Rail Transit Authority (LRTA), PAGASA para sa klima at abiso sa panahon, Open-Meteo para sa kasalukuyang lagay ng panahon, at Google Maps para sa rating at review ng mga user. Ang oras, access, transportasyon, panahon, rating, at restaurant availability ay maaaring magbago.</p>
+            <p>Mga pangunahing sanggunian: National Parks Development Committee (NPDC), National Historical Commission of the Philippines (NHCP), Light Rail Transit Authority (LRTA), PAGASA para sa klima at abiso sa panahon, at Google Maps para sa rating at review ng mga user. Ang oras, access, transportasyon, panahon, rating, at restaurant availability ay maaaring magbago.</p>
           </div>
         </div>
         <p class="pt-7 text-xs leading-6 text-white/55"><strong class="text-white/75">Hindi opisyal na website.</strong> Hindi ito pag-aari o pinapatakbo ng NPDC, NHCP, Google, o Pamahalaan ng Pilipinas. Isa lamang itong independenteng gabay-pasyal; kumpirmahin ang pinakabagong advisory bago bumiyahe.</p>
@@ -1104,89 +1074,5 @@ const faqJsonLd = {
       </div>
     </footer>
 
-    <script is:inline define:vars={{ wxUrl: weatherApiUrl }}>
-      (function () {
-        var codes = {
-          0: 'Maliwanag', 1: 'Halos maliwanag', 2: 'Bahagyang maulap', 3: 'Maulap',
-          45: 'Makapal na hamog', 48: 'Makapal na hamog',
-          51: 'Magaang ambon', 53: 'Ambon', 55: 'Makapal na ambon',
-          56: 'Malamig na ambon', 57: 'Makapal na ambon',
-          61: 'Magaang ulan', 63: 'Ulan', 65: 'Malakas na ulan',
-          66: 'Malamig na ulan', 67: 'Malakas na ulan',
-          80: 'Magaang pag-ulan', 81: 'Pag-ulan', 82: 'Malakas na pag-ulan',
-          85: 'Pag-ulan', 86: 'Malakas na pag-ulan',
-          95: 'Pagkulog at pagkidlat', 96: 'Kulog at malakas na ulan', 99: 'Kulog at malakas na ulan'
-        };
-
-        function codeText(code) {
-          return codes[code] || 'Hindi tiyak ang lagay';
-        }
-
-        function setText(id, value) {
-          var el = document.getElementById(id);
-          if (el) el.textContent = value;
-        }
-
-        function weekdayStamp(iso) {
-          var d = new Date(iso + 'T00:00:00+08:00');
-          return d.toLocaleDateString('fil-PH', { timeZone: 'Asia/Manila', weekday: 'short' });
-        }
-
-        function dateStamp(iso) {
-          var d = new Date(iso + 'T00:00:00+08:00');
-          return d.toLocaleDateString('fil-PH', { timeZone: 'Asia/Manila', month: 'short', day: 'numeric' });
-        }
-
-        function renderDays(daily) {
-          var host = document.getElementById('wx-days');
-          if (!host || !daily || !daily.time) return;
-          var html = '';
-          for (var i = 0; i < daily.time.length; i++) {
-            var pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
-            var need = pop !== null && pop >= 50;
-            var rainLabel = (need ? 'Magdala ng payong' : 'Payong: opsyonal') + (pop !== null ? ' · ' + pop + '% ulan' : '');
-            html += '<div class="bg-paper p-4">';
-            html += '<p class="text-[10px] font-bold uppercase tracking-[.16em] text-rizal-red">' + weekdayStamp(daily.time[i]) + '</p>';
-            html += '<p class="mt-1 text-[10px] text-ink-soft">' + dateStamp(daily.time[i]) + '</p>';
-            html += '<p class="display mt-3 text-xl">' + Math.round(daily.temperature_2m_max[i]) + '° / ' + Math.round(daily.temperature_2m_min[i]) + '°</p>';
-            html += '<p class="mt-2 text-xs leading-5 text-ink-soft">' + codeText(daily.weather_code[i]) + '</p>';
-            html += '<p class="mt-2 text-[10px] font-semibold text-ink">' + rainLabel + '</p>';
-            html += '</div>';
-          }
-          host.innerHTML = html;
-        }
-
-        fetch(wxUrl)
-          .then(function (res) { if (!res.ok) throw new Error('Forecast unavailable'); return res.json(); })
-          .then(function (data) {
-            var cur = data && data.current;
-            var observed = cur && Date.parse(cur.time + '+08:00');
-            if (!Number.isFinite(observed) || Math.abs(Date.now() - observed) > 6 * 60 * 60 * 1000 || !data.daily || !data.daily.time || !data.daily.time.length) throw new Error('Stale forecast');
-            var panel = document.getElementById('wx-current');
-            if (panel) panel.hidden = false;
-            if (cur) {
-              setText('wx-now-temp', Math.round(cur.temperature_2m));
-              setText('wx-now-text', codeText(cur.weather_code));
-              setText('wx-now-feels', Math.round(cur.apparent_temperature) + '°C');
-              setText('wx-now-humidity', Math.round(cur.relative_humidity_2m) + '%');
-              setText('wx-now-wind', Math.round(cur.wind_speed_10m) + ' km/h');
-              setText('wx-now-rain', Number(cur.precipitation).toFixed(1) + ' mm');
-            }
-            renderDays(data && data.daily);
-            var pop = data && data.daily && data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : null;
-            if (pop !== null) {
-              setText('wx-advice', pop >= 50 ? 'Magdala ng payong — may ' + pop + '% na tsansa ng ulan ngayon.' : 'Mababa ang tsansa ng ulan (' + pop + '%). Payong ay opsyonal; tubig at lilim ang mahalaga.');
-            }
-            setText('wx-stamp', new Date().toLocaleString('fil-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' }));
-            var nodata = document.getElementById('wx-nodata');
-            if (nodata) nodata.classList.add('hidden');
-          })
-          .catch(function () {
-            setText('wx-stamp', 'Hindi available');
-            var nodata = document.getElementById('wx-nodata');
-            if (nodata) nodata.classList.remove('hidden');
-          });
-      })();
-    </script>
   </body>
 </html>
