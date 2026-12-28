@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { lunetaGuide } from '../data/luneta-routes';
 import { topics as allTopics, CATEGORY_LABELS, type TopicCategory } from '../data/topics';
 
 const guideGroups: { category: TopicCategory; label: string; items: typeof allTopics }[] = (
@@ -7,7 +8,7 @@ const guideGroups: { category: TopicCategory; label: string; items: typeof allTo
 ).map((category) => ({
   category,
   label: CATEGORY_LABELS[category],
-  items: allTopics.filter((t) => t.category === category)
+  items: [lunetaGuide, ...allTopics].filter((t) => t.category === category)
 }));
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;

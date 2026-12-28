@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { topic, related } = Astro.props;
+const hasCustomContent = Astro.slots.has('default');
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : `https://gabayluneta.com${Astro.url.pathname}`;
 const siteUrl = canonicalUrl;
@@ -169,6 +170,7 @@ const heroImage = topic.category === 'kain'
         </div>
       </section>
 
+      {hasCustomContent ? <slot /> : <>
       <nav aria-label="Mabilis na seksyon" class="border-b border-ink/10 bg-paper-deep py-5">
         <div class="mx-auto flex max-w-5xl flex-wrap gap-2 px-5 lg:px-8">
           {topic.sections.map((section) => (
@@ -196,6 +198,7 @@ const heroImage = topic.category === 'kain'
           </p>
         </div>
       </article>
+      </>}
 
       <section id="faq" class="border-t border-ink/10 bg-paper-deep py-16 sm:py-20">
         <div class="mx-auto max-w-3xl px-5 lg:px-8">

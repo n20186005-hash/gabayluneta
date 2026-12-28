@@ -1,0 +1,70 @@
+---
+import LunetaMap from '../components/LunetaMap.astro';
+import TopicPage from '../components/TopicPage.astro';
+import { lunetaGuide, routes } from '../data/luneta-routes';
+import { topics } from '../data/topics';
+
+const related = topics.filter((topic) => lunetaGuide.related.includes(topic.slug));
+---
+<TopicPage topic={lunetaGuide} related={related}>
+  <div class="luneta-routes mx-auto max-w-5xl px-5 py-12 sm:py-16 lg:px-8">
+    <div class="grid items-start gap-8 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:gap-12">
+      <figure>
+        <LunetaMap />
+        <figcaption class="mt-3 text-sm leading-6 text-ink-soft">Iskematikong guhit ng mga lugar at ruta. Para sa paglalakad o pagmamaneho, sundin ang aktuwal na mga tawiran at pasukan.</figcaption>
+      </figure>
+      <nav aria-labelledby="route-picker">
+        <h2 id="route-picker" class="display text-3xl sm:text-4xl">Aling ruta ang bagay sa iyo?</h2>
+        <ul class="mt-5 divide-y divide-ink/15 border-y border-ink/15">
+          {routes.map((route) => (
+            <li>
+              <a class="flex min-h-12 items-center gap-3 py-3 text-ink hover:text-rizal-red" href={`#${route.id}`}>
+                <span aria-hidden="true" class="w-7 shrink-0 border-t-[3px] border-dashed" style={{ borderColor: route.color }}></span>
+                <span><strong>{route.label}</strong><span class="mt-1 block text-sm text-ink-soft">{route.time}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-sm leading-6 text-ink-soft">Ang mga oras ng lakad at biyahe ay tantiya para sa pagpaplano. Magdagdag ng oras para sa tawiran, pila at pagpapahinga.</p>
+      </nav>
+    </div>
+
+    <div class="mt-12 space-y-12">
+      {routes.map((route) => (
+        <section id={route.id} class="scroll-mt-24 border-t border-ink/15 pt-8" aria-labelledby={`${route.id}-title`}>
+          <p class="text-sm font-semibold" style={{ color: route.color }}>{route.label}</p>
+          <h2 id={`${route.id}-title`} class="display mt-2 text-3xl sm:text-4xl">{route.title}</h2>
+          <p class="mt-3 font-semibold">{route.time}</p>
+          <ol class="mt-5 list-decimal space-y-5 pl-6 marker:font-semibold marker:text-rizal-red">
+            {route.stops.map((stop) => (
+              <li>
+                <h3 class="text-lg font-semibold"><a href={stop.href} class="underline decoration-ink/30 underline-offset-4 hover:text-rizal-red">{stop.name}</a></h3>
+                <p class="mt-1 text-sm font-semibold text-ink-soft">{stop.stay} sa hinto</p>
+                <p class="mt-1 leading-7 text-ink-soft">{stop.access}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-6 leading-7 text-ink-soft">{route.plan}</p>
+          <a class="mt-4 inline-flex min-h-12 items-center rounded-sm border border-ink/25 px-3 py-2 text-sm font-semibold text-ink hover:border-rizal-red hover:text-rizal-red" href={route.booking}>{route.bookingLabel}</a>
+        </section>
+      ))}
+    </div>
+
+    <section class="mt-12 border-t border-ink/15 pt-8" aria-labelledby="trip-tips">
+      <h2 id="trip-tips" class="display text-3xl sm:text-4xl">Bago bumiyahe</h2>
+      <ul class="mt-5 space-y-4 leading-7 text-ink-soft">
+        <li><strong>Panahon at dagsa.</strong> Karaniwang mas presko ang Disyembre hanggang Pebrero. Sa tag-ulan, unahin ang museo at tingnan ang abiso ng <a href="https://www.pagasa.dost.gov.ph/" class="underline underline-offset-4">PAGASA</a> bago maglakad sa baybayin o umakyat sa Calawis. Sa araw ng seremonya, planuhing gumamit ng ibang pasukan sa Luneta kung may harang.</li>
+        <li><strong>Sakayan at bayad.</strong> Bumaba sa LRT-1 United Nations para sa silangang bahagi ng parke. Tingnan ang <a href="https://lrmc.ph/newsroom/news-releases/" class="underline underline-offset-4">abiso ng operator</a> para sa huling biyahe. Magdala ng maliliit na piso para sa maiikling sakay at i-save ang mga address para mabasa kahit walang signal.</li>
+        <li><strong>Reserbasyon at dokumento.</strong> Itabi sa telepono ang kumpirmasyon ng mga tiket at sasakyan. Kung galing sa ibang bansa, tingnan ang patakaran para sa pasaporte mo sa <a href="https://immigration.gov.ph/" class="underline underline-offset-4">Bureau of Immigration</a> at magtabi ng hiwalay na kopya ng itinerary at insurance.</li>
+        <li><strong>Sa mga tawiran at simbahan.</strong> Gumamit ng minarkahang tawiran, lalo na sa Roxas Boulevard. Magsuot ng damit na angkop sa pagsimba at huwag humarang sa mga nagsisimba. Tumawag sa <a href="https://www.gov.uk/foreign-travel-advice/philippines/getting-help" class="underline underline-offset-4">911 sa emergency</a>.</li>
+      </ul>
+    </section>
+  </div>
+</TopicPage>
+
+<style>
+  .luneta-routes :global(a:focus-visible) {
+    outline: 3px solid var(--color-rizal-red);
+    outline-offset: 3px;
+  }
+</style>
