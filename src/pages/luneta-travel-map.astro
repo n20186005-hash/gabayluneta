@@ -46,6 +46,19 @@ const related = topics.filter((topic) => lunetaGuide.related.includes(topic.slug
           </ol>
           <p class="mt-6 leading-7 text-ink-soft">{route.plan}</p>
           <a class="mt-4 inline-flex min-h-12 items-center rounded-sm border border-ink/25 px-3 py-2 text-sm font-semibold text-ink hover:border-rizal-red hover:text-rizal-red" href={route.booking}>{route.bookingLabel}</a>
+          {route.id === 'kasaysayan' && (
+            <aside class="guided-tour mt-6 rounded-sm border border-ink/15 bg-paper-deep p-4 sm:p-6" aria-labelledby="luneta-guided-tour">
+              <h3 id="luneta-guided-tour" class="display text-2xl">Gustong may kasamang gabay?</h3>
+              <p class="mt-2 leading-7 text-ink-soft">May bayad ang dalawang oras na guided tour sa Ingles. Nagsisimula ito sa Fort Santiago at nagtatapos sa Rizal Park, kabaligtaran ng sariling lakad sa itaas. Libre ang pagsunod sa sariling ruta. Maaaring may sariling bayad sa pagpasok sa ilang pasyalan.</p>
+              <p id="luneta-affiliate-disclosure" class="mb-3 mt-4 text-sm leading-6 text-ink-soft">Maaaring kumita ng komisyon ang Gabay Luneta kapag nag-book ka gamit ang link na ito sa Trip.com.</p>
+              <a
+                class="guided-tour-link"
+                href="https://www.trip.com/things-to-do/detail/115829732/?Allianceid=7974128&SID=339336600&trip_sub1=&trip_sub3=D22850221"
+                rel="sponsored"
+                aria-describedby="luneta-affiliate-disclosure"
+              >Tingnan ang presyo ng tour sa Trip.com</a>
+            </aside>
+          )}
         </section>
       ))}
     </div>
@@ -63,6 +76,26 @@ const related = topics.filter((topic) => lunetaGuide.related.includes(topic.slug
 </TopicPage>
 
 <style>
+  .guided-tour-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 320px);
+    min-height: 64px;
+    padding: 12px 16px;
+    background: var(--color-rizal-red);
+    border-radius: 4px;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .guided-tour-link:hover {
+    background: var(--color-ink);
+  }
+
   .luneta-routes :global(a:focus-visible) {
     outline: 3px solid var(--color-rizal-red);
     outline-offset: 3px;
